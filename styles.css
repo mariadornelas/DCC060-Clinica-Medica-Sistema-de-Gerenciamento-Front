@@ -1,0 +1,485 @@
+/* =====================================================================
+   Cores e medidas — para mudar o visual, mexa só aqui
+   ===================================================================== */
+:root {
+    --primaria: #0f766e;          /* verde-azulado (botões, destaques) */
+    --primaria-escura: #115e59;
+    --primaria-clara: #ccfbf1;
+    --fundo: #f1f5f4;             /* fundo da página */
+    --cartao: #ffffff;
+    --borda: #dde5e3;
+    --texto: #1f2937;
+    --texto-suave: #64748b;
+    --sucesso: #15803d;
+    --perigo: #b91c1c;
+    --perigo-claro: #fee2e2;
+    --aviso: #b45309;
+    --aviso-claro: #fef3c7;
+    --info: #0369a1;
+    --info-claro: #e0f2fe;
+    --raio: 10px;
+    --sombra: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --sombra-forte: 0 10px 30px rgba(15, 23, 42, 0.18);
+}
+
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--fundo);
+    min-height: 100vh;
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+/* Cabeçalho: faixa colorida no topo */
+header {
+    background: var(--primaria);
+    color: white;
+    margin: 0 calc(50% - 50vw) 30px;   /* ocupa a largura toda da tela */
+    padding: 28px 20px 70px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+header h1 i {
+    color: var(--primaria-clara);
+    margin-right: 6px;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* Cartão principal (sobe por cima da faixa do cabeçalho) */
+.tab-content {
+    display: none;
+    background: var(--cartao);
+    border-radius: 14px;
+    padding: 28px 30px;
+    box-shadow: var(--sombra-forte);
+    margin-top: -70px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Título da seção e botões */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-right: auto;      /* empurra os botões para a direita */
+}
+
+/* Busca */
+.search-box {
+    position: relative;
+    margin-bottom: 20px;
+    max-width: 420px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 11px 40px 11px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    font-size: 0.95rem;
+    background: var(--fundo);
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.search-box input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px var(--primaria-clara);
+}
+
+.search-box i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--texto-suave);
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--texto-suave);
+}
+
+/* =====================================================================
+   Lista de pacientes
+   ===================================================================== */
+#patients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.patient-item {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--primaria);
+    border-radius: var(--raio);
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.patient-item:hover {
+    box-shadow: var(--sombra);
+    border-color: var(--primaria);
+}
+
+.patient-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+}
+
+.patient-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--texto);
+    flex-grow: 1;
+}
+
+.patient-name small {
+    color: var(--texto-suave) !important;
+    font-size: 0.85rem;
+    margin-top: 2px;
+}
+
+.patient-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+}
+
+.btn-view   { background: var(--info-claro);   color: var(--info); }
+.btn-edit   { background: var(--aviso-claro);  color: var(--aviso); }
+.btn-delete { background: var(--perigo-claro); color: var(--perigo); }
+
+.no-patients {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--texto-suave);
+}
+
+.no-patients i {
+    font-size: 3rem;
+    opacity: 0.3;
+    margin-bottom: 12px;
+}
+
+.no-patients p {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+/* =====================================================================
+   Botões
+   ===================================================================== */
+.btn {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--raio);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-primary,
+.add-patient-btn {
+    background: var(--primaria);
+    color: white;
+}
+
+.btn-primary:hover,
+.add-patient-btn:hover {
+    background: var(--primaria-escura);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primaria);
+    color: var(--primaria);
+}
+
+/* =====================================================================
+   Formulários
+   ===================================================================== */
+.patient-form {
+    padding: 4px 0 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px 18px;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--texto);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px var(--primaria-clara);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+}
+
+/* =====================================================================
+   Modais (adicionar, editar e visualizar)
+   ===================================================================== */
+.modal,
+#view-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content,
+#view-modal .modal-content {
+    background: var(--cartao);
+    margin: 4% auto;
+    padding: 0;
+    border-radius: 14px;
+    width: 92%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--sombra-forte);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 26px;
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    background: var(--cartao);
+    z-index: 1;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primaria-escura);
+}
+
+.modal .patient-form,
+.patient-view-form {
+    padding: 20px 26px 24px;
+}
+
+.close,
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close:hover,
+.close-btn:hover {
+    color: var(--perigo);
+}
+
+.view-field {
+    padding: 10px 12px;
+    background: var(--fundo);
+    border-radius: 8px;
+    min-height: 42px;
+    border: 1px solid var(--borda);
+}
+
+.patient-view-form label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    margin-bottom: 4px;
+}
+
+/* =====================================================================
+   Avisos (canto superior direito)
+   ===================================================================== */
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 13px 18px;
+    border-radius: var(--raio);
+    color: white;
+    font-weight: 500;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 300px;
+    max-width: 420px;
+    box-shadow: var(--sombra-forte);
+    animation: aparecer 0.25s ease;
+}
+
+.alert.success { background: var(--sucesso); }
+.alert.error   { background: var(--perigo); }
+
+.alert-close {
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+/* =====================================================================
+   Celular
+   ===================================================================== */
+@media (max-width: 700px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    .tab-content {
+        padding: 20px 16px;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        justify-content: center;
+    }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Contador e botão "Carregar mais" (lista paginada) */
+.patients-count {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+}
+
+.load-more-btn {
+    align-self: center;
+    margin-top: 8px;
+}
